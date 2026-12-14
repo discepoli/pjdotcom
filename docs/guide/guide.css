@@ -1,0 +1,119 @@
+/* Keep the manual readable even when site/ hasn't been built or the theme is being edited. */
+:root {
+  color-scheme: dark;
+  --paper: #2b201c;
+  --panel: #392a24;
+  --cream: #ecdccb;
+  --tan: #d9ad87;
+  --gold: #eaa221;
+  --line: #765949;
+}
+* { box-sizing: border-box; }
+body {
+  margin: auto;
+  max-width: 1050px;
+  padding: 0 clamp(18px, 5vw, 60px);
+  font: 17px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: var(--paper) url("../../assets/grain.svg");
+  color: var(--cream);
+  overflow-wrap: anywhere;
+}
+header, footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.6rem 0;
+  color: var(--tan);
+  font-size: .9rem;
+}
+.wordmark {
+  padding: .1em .65em .2em;
+  border: 2px solid;
+  font-size: 1.15rem;
+  text-decoration: line-through 2px;
+}
+a { color: var(--tan); text-underline-offset: .2em; }
+a:hover, summary:hover { color: var(--gold); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* The dot pattern is static so the instructions stay still while you read. */
+.intro {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(1rem, 4vw, 3rem) 0;
+  border-top: 1px solid var(--line);
+}
+.intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 60%;
+  background: radial-gradient(var(--gold) 1.2px, transparent 1.3px) 0 0 / 6px 6px;
+  mask-image: linear-gradient(to right, transparent, #0009);
+}
+.label, h2::before, nav a::before { font: .8rem monospace; letter-spacing: .06em; color: var(--gold); }
+h1, h2, h3 { line-height: 1.12; font-weight: 500; letter-spacing: -.025em; }
+h1 { font-size: clamp(2.3rem, 6vw, 4.4rem); margin: .4em 0; }
+.intro p:last-child { max-width: 51ch; font-size: 1.15rem; }
+nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  padding: 1px;
+  background: var(--line);
+  counter-reset: link;
+}
+nav a {
+  background: var(--panel);
+  padding: 1rem 1.25rem;
+  text-decoration: none;
+  color: var(--cream);
+}
+nav a::before, h2::before {
+  display: block;
+  margin-bottom: .6rem;
+}
+nav a::before { counter-increment: link; content: counter(link, decimal-leading-zero); }
+h2::before { counter-increment: task; content: counter(task, decimal-leading-zero); }
+nav a:hover, nav a:focus-visible, button:hover { background: var(--gold); color: var(--paper); }
+nav a:hover::before, nav a:focus-visible::before { color: inherit; }
+main { counter-reset: task; }
+section { border-bottom: 1px solid var(--line); padding: 3.6rem 0; }
+section > * { max-width: 72ch; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0 0 1.5rem; color: var(--tan); }
+h3 { font-size: 1.35rem; margin: 2.2rem 0 .6rem; }
+li { margin: .6rem 0; }
+li::marker { color: var(--gold); }
+dl { display: grid; grid-template-columns: minmax(11rem, 30%) 1fr; margin: 1.8rem 0; }
+dt, dd { margin: 0; padding: .75rem 0; border-top: 1px solid var(--line); }
+dt { padding-right: 1rem; }
+dt, code, pre, .example summary, textarea { font: .91rem/1.6 ui-monospace, Menlo, monospace; color: var(--tan); }
+pre, .example { white-space: pre-wrap; padding: 1rem; background: var(--panel); }
+.example { white-space: normal; }
+details { margin: .8rem 0; border: 1px solid var(--line); padding: .85rem 1rem; }
+summary { cursor: pointer; color: var(--tan); }
+summary::marker { color: var(--gold); }
+.example details { margin: .25rem 0; padding: .2rem 0; border: 0; }
+.example p { margin: .5rem 0 .5rem 1rem; }
+.swatches { display: flex; flex-wrap: wrap; gap: 1rem; }
+.swatches code { border-top: 1.5rem solid var(--sample); padding-top: .4rem; flex: 1 0 6rem; }
+.swatches code:first-child { box-shadow: inset 0 1px var(--line); }
+input, select, textarea, button {
+  padding: .55rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--cream);
+  font-size: 1rem;
+}
+input, select, textarea { display: block; width: 100%; margin: .25rem 0 1rem; }
+button { color: var(--gold); cursor: pointer; }
+@media (max-width: 760px) {
+  nav { grid-template-columns: 1fr 1fr; }
+  nav a { padding: .85rem; line-height: 1.3; }
+  .intro::before { opacity: .3; }
+  dl { display: block; }
+  dt { padding-bottom: .1rem; }
+  dd { border: none; padding-top: .1rem; }
+}

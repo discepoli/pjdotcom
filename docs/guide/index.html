@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>peters jacket · site manual</title>
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body id="top">
+  <header>
+    <span class="wordmark">peters jacket</span>
+    <a href="../../site/index.html">open local preview ↗</a>
+  </header>
+
+  <main>
+    <div class="intro">
+      <p class="label">site manual / peters jacket</p>
+      <h1>How to update the site</h1>
+      <p>Edit the files in <code>content/</code>, then double-click <code>Publish.command</code>.
+        It rebuilds <code>site/</code> on your Mac. You decide when to upload it.</p>
+    </div>
+
+    <nav aria-label="Choose a task">
+      <a href="#edit">Edit text or contact info</a>
+      <a href="#media">Add music, videos or photos</a>
+      <a href="#pages">Add a page or edit the menu</a>
+      <a href="#design">Change colours or layout</a>
+      <a href="#motion">Adjust the animations</a>
+      <a href="#publish">Preview and publish</a>
+    </nav>
+
+    <section id="edit">
+      <h2>Edit text or contact info</h2>
+      <p>Open the project folder in your editor. In <code>content/pages/</code>, choose
+        the file for the page you want. Edit the text below the second <code>---</code>.
+        Save as plain text and keep the <code>.md</code> extension.</p>
+      <dl>
+        <dt>home.md</dt><dd>Change the short introduction, cover photo or latest performance.</dd>
+        <dt>bio.md</dt><dd>Edit the full bio. The introduction on Home is separate.</dd>
+        <dt>watch.md</dt><dd>Add a video here. To feature it on Home too, copy the same line to <code>home.md</code>.</dd>
+        <dt>listen.md</dt><dd>Add a release with its cover and a link to the record.</dd>
+        <dt>press.md</dt><dd>Keep <code>[photos]</code> where you want the gallery and download button.</dd>
+      </dl>
+      <h3>Change the booking address everywhere</h3>
+      <p>Open <code>build.py</code>. Near the top, find <code>CONFIG</code> and replace
+        the value beside <code>EMAIL</code>. Keep the quotes and comma. This updates
+        the booking link and every footer. The same block holds the name, tagline,
+        location and description that appears in link previews.</p>
+      <details>
+        <summary>How do I format text?</summary>
+        <p>Markdown is plain text with a few shortcuts. Leave a blank line between
+          paragraphs. Use two hash marks for a numbered section heading. The layout supplies the page title.</p>
+        <pre>## upcoming shows
+
+See the [full schedule](https://example.com).
+
+Use **bold** or *italics* for emphasis.</pre>
+        <a href="https://www.markdownguide.org/cheat-sheet/">Markdown reference ↗</a>
+      </details>
+    </section>
+
+    <section id="media">
+      <h2>Add music, videos or photos</h2>
+      <p>A <em>shortcode</em> is a line in square brackets that the builder turns into
+        a video, release or gallery. Leave a blank line above and below each one,
+        even between two releases.</p>
+      <h3>Feature a performance</h3>
+      <p>Paste a YouTube share link and a caption into <code>watch.md</code>.
+        Here, <code>?t=3852</code> starts playback 3,852 seconds into the recording.
+        Omit that part to start at the beginning.</p>
+      <pre>[youtube https://youtu.be/6L9RqzEHqz8?t=3852 | modular on the spot]</pre>
+
+      <h3>Add a release</h3>
+      <p>Save a square image in <code>content/media/covers/</code>. Use a short name
+        like <code>bandicoot.jpg</code>. In <code>listen.md</code>, put the newest
+        release above the others. Consecutive releases form one grid.</p>
+      <pre>[release https://petersjacket.bandcamp.com/track/bandicoot | media/covers/bandicoot.jpg | bandicoot]</pre>
+
+      <details id="writer">
+        <summary>Make a shortcode to copy</summary>
+        <p>Replace the example values. Copy the result into your Markdown file.
+          This tool doesn't save or upload anything.</p>
+        <label>What are you adding?
+          <select id="kind"><option value="youtube">YouTube video</option><option value="release">Release</option></select>
+        </label>
+        <label>Link <input type="url" id="url" value="https://youtu.be/6L9RqzEHqz8?t=3852"></label>
+        <label id="art" hidden>Cover filename <input id="filename" value="bandicoot.jpg"></label>
+        <label>Caption or title <input id="caption" value="modular on the spot"></label>
+        <label>Copy this line <textarea id="result" readonly rows="3"></textarea></label>
+        <button type="button" id="select">Select line</button> Then press ⌘C to copy.
+      </details>
+
+      <h3>Replace press photos or the cover</h3>
+      <p>Put public photos in <code>content/media/photos/</code>. Use JPG, JPEG, PNG or WebP.
+        The builder sorts them by filename, so start with <code>01-</code>, <code>02-</code>
+        and so on to set the order. It also rebuilds the ZIP with the originals.</p>
+      <p>To choose the large photo at the top of Home, edit this line in <code>home.md</code>:</p>
+      <pre>hero: media/photos/peters-jacket-01.jpg</pre>
+      <p>Remove the whole <code>hero:</code> line to use the first press photo.
+        If you remove a photo, check that Home doesn't still name it.
+        Paths in pages start with <code>media/</code>, never <code>content/media/</code>.</p>
+    </section>
+
+    <section id="pages">
+      <h2>Add a page or edit the menu</h2>
+      <p>Duplicate <code>content/pages/_template.md</code>. Rename the copy
+        <code>tech-rider.md</code> and replace the sample text. The builder creates
+        <code>tech-rider.html</code> and adds a link to every menu.</p>
+      <p>Open each line below to see what it controls. Keep both lines of dashes.</p>
+      <div class="example">
+        <code>---</code>
+        <details><summary>title: technical requirements</summary><p>This is the heading on the page and part of the browser tab title.</p></details>
+        <details><summary>nav: tech rider</summary><p>This is the shorter label in the menu. Omit it to use the title.</p></details>
+        <details><summary>order: 6</summary><p>Use a whole number. Lower numbers appear first. Ties go in filename order.</p></details>
+        <code>---</code>
+      </div>
+      <p>Write the page below that block. To hide it, add an underscore to the
+        beginning of its filename and rebuild. Keep <code>home.md</code> as the
+        homepage. The builder reserves <code>index.html</code> and <code>404.html</code>.</p>
+      <details>
+        <summary>What happens when I rebuild?</summary>
+        <ol>
+          <li><code>build.py</code> reads the page settings and sorts the menu.</li>
+          <li><code>shortcodes.py</code> turns Markdown and bracketed lines into HTML.</li>
+          <li>The builder puts this HTML into a layout, then wraps it in the shared header and footer.</li>
+          <li>It copies the styles, scripts and media, creates the ZIP and replaces <code>site/</code> with the finished build.</li>
+        </ol>
+      </details>
+    </section>
+
+    <section id="design">
+      <h2>Change colours or layout</h2>
+      <p>Start at the top of <code>theme/theme.css</code>. The <code>:root</code>
+        block sets values for the whole site. Change one at a time and rebuild.
+        Keep the <code>:</code> and <code>;</code> on each line.</p>
+      <div class="swatches">
+        <code style="--sample:#2b201c">--bg</code>
+        <code style="--sample:#ecdccb">--text</code>
+        <code style="--sample:#d9ad87">--tan</code>
+        <code style="--sample:#eaa221">--accent</code>
+      </div>
+      <p>For example, <code>--accent: #eaa221;</code> sets the cover square and link highlights.
+        Use six-digit hex colours for <code>--tan</code>, <code>--tone-light</code>
+        and <code>--tone-dark</code>. The animations read those colours too.</p>
+      <h3>Which file controls each component?</h3>
+      <dl>
+        <dt>templates/base.html</dt><dd>Change the shared header, menu position, footer or scripts. Keep <code>{{NAV}}</code> and <code>{{MAIN}}</code>.</dd>
+        <dt>templates/home.html</dt><dd>Change the cover, labels and booking link. The two copies of the name make the colours meet at the frame.</dd>
+        <dt>templates/page.html</dt><dd>Change the heading and text layout for all inner pages, including the missing-page message.</dd>
+        <dt>shortcodes.py</dt><dd>Change the HTML for one media component in <code>youtube</code>, <code>release</code> or <code>photo_grid</code>.</dd>
+        <dt>theme/theme.css</dt><dd>Search for the component's class, such as <code>.release-grid</code>. Look near the bottom for phone rules at 720px and below.</dd>
+      </dl>
+      <details>
+        <summary>Try a layout without replacing a page</summary>
+        <p>Copy <code>templates/home.html</code> to <code>templates/home-test.html</code>.
+          Change the copy, rebuild and open <code>site/index-test.html</code>.
+          For Bio, copy <code>page.html</code> to <code>bio-test.html</code> and open <code>site/bio-test.html</code>.</p>
+        <p>Trials stay out of the menu but anyone with the URL can see them if you upload them.
+          Remove the trial template and rebuild before uploading. The <code>backups/</code>
+          folder holds older layouts. Keep those outside <code>templates/</code> unless you want a trial.</p>
+      </details>
+      <p><a href="../../theme/THEMING_GUIDE.md">Open the theme reference ↗</a></p>
+    </section>
+
+    <section id="motion">
+      <h2>Adjust the animations</h2>
+      <p>Open <code>assets/motion.js</code>. At the top, change <code>rate: 1,</code>
+        and rebuild. This one number controls the background on every page and how
+        quickly pictures dissolve as you scroll.</p>
+      <dl>
+        <dt>rate: 0,</dt><dd>Hold the background still and keep photos intact.</dd>
+        <dt>rate: 0.5,</dt><dd>Move at half speed. You need to scroll twice as far to see the same effect.</dd>
+        <dt>rate: 1,</dt><dd>Restore the original timing.</dd>
+        <dt>rate: 2,</dt><dd>Double the speed. The cover disappears after less scrolling.</dd>
+      </dl>
+      <details>
+        <summary>Change only the background</summary>
+        <p>Under <code>field</code>, set <code>pace: 0,</code> to stop the background.
+          Use <code>mode: "fill-soft",</code> to keep it moving without the colour reversal.
+          Lower <code>alpha</code> for fainter dots. The drawing code lives in <code>assets/field.js</code>.</p>
+      </details>
+      <details>
+        <summary>Change the dissolve or apply it to another picture</summary>
+        <p>Under <code>dissolve</code>, set <code>enabled: false,</code> to turn it off.
+          At the original rate, <code>gone: 0.9,</code> clears the picture when 90% of its height
+          has scrolled past the top. Use a smaller number to finish earlier.</p>
+        <p>For the same disappearing dots on another image, put this HTML in a page
+          and replace the path and description. Leave blank lines around the block.</p>
+        <pre>&lt;div data-dissolve&gt;
+  &lt;img src="media/covers/bandicoot.jpg" alt="bandicoot cover art"&gt;
+&lt;/div&gt;</pre>
+        <p><code>assets/dissolve.js</code> finds these blocks automatically.
+          The extra pixelated colour layer needs the full <code>cover-media</code> block from
+          <code>home.html</code>. Keep links and controls outside anything that disappears.</p>
+      </details>
+      <p>If your device has Reduce Motion on, the site stays still regardless of the rate.
+        Videos keep their own playback controls.</p>
+    </section>
+
+    <section id="publish">
+      <h2>Preview and publish</h2>
+      <ol>
+        <li>On a new Mac, install Python 3 if needed and double-click <code>Setup.command</code> once to install Markdown.</li>
+        <li>Save your changes. Double-click <code>Publish.command</code> and check the page and photo counts.</li>
+        <li>Open <a href="../../site/index.html">site/index.html</a>. Check the menu on a narrow window, scroll the cover, check new links and open the press ZIP.</li>
+        <li>Upload the contents of <code>site/</code> to your host, with <code>index.html</code> at the top level.
+          Remove any old pages or photos you no longer want online. Open the live address and check it again.</li>
+      </ol>
+      <p>Once you know the public address, set <code>SITE_URL</code> in <code>build.py</code>
+        to the full address starting with <code>https://</code>. Rebuild and upload.
+        Shared links use the first press photo, even if Home uses another one.</p>
+      <details>
+        <summary>The video or photo effect looks different on my Mac</summary>
+        <p>Browsers can block embeds or photo sampling when you open a file directly.
+          Open Terminal in the project folder and run:</p>
+        <pre>python3 -m http.server 8000 --bind 127.0.0.1 --directory site</pre>
+        <p>Visit <a href="http://127.0.0.1:8000/">http://127.0.0.1:8000/</a>.
+          Press Control+C in Terminal to stop the preview.</p>
+      </details>
+      <details>
+        <summary>My change didn't appear</summary>
+        <p>Check that you edited the source file, saved it and rebuilt.
+          The last working preview can still open after a failed build. Read the error in
+          Terminal, correct the file and rebuild. A visible shortcode usually needs blank
+          lines. For missing images, compare the filename and capitalisation exactly.</p>
+        <p>Refresh the preview with ⌘Shift+R. If the local preview is right but the public
+          page is old, check which folder you uploaded.</p>
+      </details>
+    </section>
+  </main>
+  <footer><a href="#top">Back to tasks ↑</a><span>docs/guide/index.html</span></footer>
+
+  <script>
+    // This example only writes to the text box. The site builder never runs here.
+    const kind = document.querySelector("#kind");
+    const url = document.querySelector("#url");
+    const caption = document.querySelector("#caption");
+    const filename = document.querySelector("#filename");
+    const result = document.querySelector("#result");
+
+    function updateExample() {
+      const release = kind.value === "release";
+      document.querySelector("#art").hidden = !release;
+      const cover = release ? ` | media/covers/${filename.value.trim()}` : "";
+      result.value = `[${kind.value} ${url.value.trim()}${cover} | ${caption.value.trim()}]`;
+    }
+    kind.addEventListener("change", () => {
+      const release = kind.value === "release";
+      url.value = release ? "https://petersjacket.bandcamp.com/track/bandicoot" : "https://youtu.be/6L9RqzEHqz8?t=3852";
+      caption.value = release ? "bandicoot" : "modular on the spot";
+      updateExample();
+    });
+    document.querySelector("#writer").addEventListener("input", updateExample);
+    document.querySelector("#select").addEventListener("click", () => result.select());
+    updateExample();
+  </script>
+</body>
+</html>

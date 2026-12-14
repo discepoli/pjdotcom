@@ -1,0 +1,228 @@
+/* ==================================================================
+   peters jacket: theme (dark brown, one accent: marigold)
+   Colours live in :root below. See THEMING_GUIDE.md.
+   ================================================================== */
+:root {
+  --bg:        #2b201c;   /* dark brown */
+  --surface:   #3a2b25;   /* video wells */
+  --text:      #ecdccb;   /* body text, a warm cream */
+  --tan:       #d9ad87;   /* wordmark, headings and background dots */
+  --muted:     #b0957f;   /* labels, captions */
+  --rule:      rgba(217, 173, 135, .25);
+  --texture:   rgba(217, 173, 135, .10);  /* dust specks */
+
+  --accent:     #eaa221;  /* marigold */
+  --accent-ink: #2b201c;  /* text on top of marigold */
+
+  /* motion.js reads --tan and both tones as six-digit hex colours. */
+  --tone-dark:  #33231d;
+  --tone-light: #f3cfa6;
+  --photo-contrast: 1.35;
+  --photo-brightness: 1.5;
+  --frame:      #e8d6c2;  /* thin border around the marigold panel */
+
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-size: 17px;
+  --line-height: 1.6;
+  --label-size: 13px;
+
+  --max: 1080px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --grain: url("assets/grain.svg");
+  --speck-tile: url("{{SPECK_TILE}}"); /* build.py embeds assets/specks.svg for local previews */
+}
+
+/* ------------------------------------------------------------------ base */
+*, *::before, *::after { box-sizing: border-box; }
+/* the background lives on <html>: a body background would paint over the texture layers */
+html { -webkit-text-size-adjust: 100%; background: var(--bg) var(--grain); }
+body {
+  margin: 0;
+  color: var(--text);
+  font: 400 var(--font-size)/var(--line-height) var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+/* background: the ordered-dither field (assets/field.js draws it on this canvas), plus dust */
+.field { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--texture); -webkit-mask: var(--speck-tile); mask: var(--speck-tile);
+}
+
+img, iframe { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover, a:focus-visible { background: var(--accent); color: var(--accent-ink); text-decoration: none; }
+:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: var(--gutter); top: 8px; padding: 4px 8px; background: var(--accent); color: var(--accent-ink); z-index: 10; }
+
+/* the wordmark's strikethrough, after the bandcamp banner:
+   one bar through the middle of the lowercase letters, running a little past each end */
+.strike { position: relative; display: inline-block; }
+.strike::after {
+  content: ""; position: absolute; left: -.1em; right: -.1em;
+  top: 54%; height: var(--strike, .1em);
+  background: currentColor;
+}
+
+/* --------------------------------------------- labels: small, lowercase, paired */
+.topbar, .footbar, .labels, .prose h2, figcaption, .button, .panel-label {
+  font-size: var(--label-size);
+  letter-spacing: .02em;
+  font-weight: 500;
+}
+.topbar, .footbar, .labels {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 8px 24px; flex-wrap: wrap;
+}
+.topbar, .footbar, main { max-width: var(--max); margin: 0 auto; padding-inline: var(--gutter); }
+.topbar { padding-block: 20px; }
+.footbar { padding-block: 40px 28px; color: var(--muted); margin-top: 96px; }
+.footbar a { color: var(--muted); margin-left: auto; }
+
+.wordmark {
+  color: var(--tan); text-decoration: none;
+  font-size: 18px; line-height: 1; letter-spacing: -.01em;
+  border: 2px solid currentColor; padding: 5px 12px 7px;
+  --strike: 2px;   /* about the stem width of the letters at this size */
+}
+.wordmark:hover, .wordmark:focus-visible { background: none; color: var(--accent); }
+.nav { display: flex; align-items: baseline; gap: 6px 22px; flex-wrap: wrap; }
+.nav a { text-decoration: none; color: var(--muted); }
+.nav a[aria-current="page"] { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.nav a:hover, .nav a:focus-visible { color: var(--accent-ink); }
+
+/* -------------------------------------------------- home: the cover */
+.cover {
+  margin: 12px 0 64px;
+  --title: clamp(1.6rem, 3.4vw, 3rem);
+  --edge: calc(var(--title) * .075);
+  --mid: .61; /* height of the strike through the letters, measured from the top */
+  --panel-padding: clamp(10px, 1.8vw, 20px);
+}
+.cover .labels { padding-top: 12px; color: var(--muted); }
+.cover .labels a { color: inherit; }
+.cover-frame { position: relative; aspect-ratio: 3 / 2; overflow: hidden; isolation: isolate; }
+.cover-media { position: absolute; inset: 0; isolation: isolate; background: var(--tone-dark); }
+.cover-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 35%;
+  filter: grayscale(1) contrast(var(--photo-contrast)) brightness(var(--photo-brightness));
+}
+/* brown duotone: multiply caps the highlights at tan, lighten lifts the blacks to brown */
+.tone { position: absolute; inset: 0; pointer-events: none; }
+.tone-hi { background: var(--tone-light); mix-blend-mode: multiply; }
+.tone-lo { background: var(--tone-dark); mix-blend-mode: lighten; }
+.cover-media::after {   /* grain dissolves with the photo */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--grain); background-size: 160px; mix-blend-mode: screen; opacity: .9;
+}
+.cover-dither { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.media-masks { position: absolute; width: 0; height: 0; pointer-events: none; }
+
+/* marigold stays saturated over the dark parts; the photo's highlights glow through.
+   No z-index here on purpose: the ::before must blend with the photo, not inside its own layer. */
+.cover-panel {
+  position: absolute;
+  left: 50%; width: 38%; top: 9%; aspect-ratio: 1;
+  display: flex; flex-direction: column;
+  padding: var(--panel-padding);
+  color: var(--accent-ink);
+  border: var(--edge) solid var(--frame);
+  border-bottom: 0;
+}
+.cover-panel::before {
+  content: ""; position: absolute; inset: 0;
+  background: var(--accent); mix-blend-mode: screen;
+}
+.cover-panel .panel-label { position: relative; font-weight: 700; }
+/* The frame's bottom edge doubles as the strike through the name. Two copies
+   of the name let us use dark letters above the line and gold below it. */
+.cover-panel::after {
+  content: ""; position: absolute;
+  left: calc(-1 * var(--edge)); right: calc(-1 * var(--edge)); bottom: calc(-1 * var(--edge));
+  height: var(--edge); background: var(--frame);
+}
+.cover-title {
+  position: absolute; left: var(--panel-padding);
+  top: calc(100% + var(--edge) / 2 - var(--mid) * 1em);
+  margin: 0; font-size: var(--title); line-height: 1; font-weight: 500;
+  letter-spacing: -.015em; white-space: nowrap;   /* the strike is one bar, so the name never wraps */
+}
+.cover-title .half { display: block; }
+.cover-title .half-in  { color: var(--accent-ink); clip-path: inset(0 0 calc((1 - var(--mid)) * 100%) 0); }
+.cover-title .half-out { color: var(--accent); clip-path: inset(calc(var(--mid) * 100%) 0 0 0); position: absolute; inset: 0; }
+
+/* -------------------------------------------------- inner page header */
+.page-head { margin: 48px 0 48px; }
+.page-head h1 {
+  margin: 0; color: var(--tan);
+  font-size: clamp(2rem, 5vw, 3rem); line-height: 1; font-weight: 500; letter-spacing: -.015em;
+}
+
+/* -------------------------------------------------- prose */
+.prose { max-width: 720px; counter-reset: section; }
+.prose p, .prose li { max-width: 62ch; }
+.prose h2 {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin: 80px 0 24px; padding-top: 10px; border-top: 1px solid var(--rule);
+  color: var(--muted);
+  counter-increment: section;
+}
+.prose h2::after { content: counter(section, decimal-leading-zero); }
+.home .prose { max-width: none; }
+.home .prose > p { max-width: 720px; }
+.home .prose > p:first-child { font-size: 1.25rem; line-height: 1.5; max-width: 34em; }
+
+/* -------------------------------------------------- video */
+.video { margin: 0 0 56px; max-width: 880px; }
+.video-frame {
+  position: relative; padding: 6px;
+  border: 2px solid var(--tan);
+}
+.embed-16x9 { position: relative; aspect-ratio: 16 / 9; background: var(--surface); }
+.embed-16x9 iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+figure { margin: 0; }
+figcaption {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 4px 16px; flex-wrap: wrap; padding-top: 10px; color: var(--muted);
+}
+figcaption span:first-child { color: var(--text); }
+figcaption a { color: var(--muted); }
+
+/* -------------------------------------------------- press photos */
+.photo-grid { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.photo { min-width: 0; }
+.photo img { width: 100%; height: auto; }
+.photo > a { display: block; }
+.photo > a:hover { background: none; }
+.zip { margin-top: 28px; }
+.button {
+  display: inline-block; font-family: var(--font);
+  color: var(--text); border: 1px solid var(--muted);
+  padding: 6px 12px; text-decoration: none;
+}
+.button:hover, .button:focus-visible { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+/* -------------------------------------------------- listen: cover grid */
+.page-listen .prose, .page-press .prose { max-width: none; }
+.release-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.release > a { display: block; }
+.release > a:hover, .release > a:focus-visible { background: none; }
+.release img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.release > a:hover img, .release > a:focus-visible img { outline: 3px solid var(--accent); outline-offset: 0; }
+
+/* -------------------------------------------------- small screens */
+@media (max-width: 720px) {
+  .cover-frame { aspect-ratio: 4 / 5; }
+  .cover-photo { object-position: 38% 35%; }
+  .cover { --title: clamp(1.6rem, 9vw, 2.6rem); }
+  .cover-panel { left: 6%; width: 70%; top: 7%; }
+  .page-head { margin: 32px 0 32px; }
+  .photo-grid { gap: 16px; }
+  .photo { flex-basis: 100% !important; }
+  .release-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+

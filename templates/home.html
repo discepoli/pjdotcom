@@ -1,0 +1,24 @@
+<section class="cover cover--square" aria-labelledby="cover-title">
+  <div class="cover-frame">
+    <div class="cover-media">
+      <img class="cover-photo" src="{{HERO_PHOTO}}" alt="{{SITE_NAME}} performing live on modular synthesizers">
+      <div class="tone tone-hi" aria-hidden="true"></div>
+      <div class="tone tone-lo" aria-hidden="true"></div>
+      <canvas class="cover-dither" aria-hidden="true"></canvas>
+    </div>
+    <div class="cover-panel">
+      <span class="panel-label">{{TAGLINE}}</span>
+      <h1 class="cover-title" id="cover-title">
+        <span class="half half-in">{{SITE_NAME}}</span>
+        <span class="half half-out" aria-hidden="true">{{SITE_NAME}}</span>
+      </h1>
+    </div>
+  </div>
+  <div class="labels">
+    <span>{{LOCATION}}</span>
+    <a href="mailto:{{EMAIL}}">booking: {{EMAIL}}</a>
+  </div>
+</section>
+<div class="prose">
+{{BODY}}
+</div>
