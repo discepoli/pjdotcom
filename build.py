@@ -2,7 +2,7 @@
 """
 peters jacket site builder: turns content/pages/*.md into the static site in ./site.
 
-Usage:  python3 build.py        (or just double-click Publish.command)
+Usage:  python3 build.py        (or double-click Local Publish.command)
 
 The only dependency is the `markdown` library:  pip3 install --user markdown
 """
@@ -25,7 +25,7 @@ try:
 except ModuleNotFoundError as error:
     if error.name != "markdown":
         raise
-    sys.exit("Markdown is missing. Double-click Setup.command once, then Publish.command.")
+    sys.exit("Markdown is missing. Double-click Setup.command once, then Local Publish.command.")
 
 # ------------------------------------------------------------------
 # Edit these values once for the whole site. Keep the quotes and commas.

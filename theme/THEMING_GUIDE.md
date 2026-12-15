@@ -1,7 +1,7 @@
 # Theming guide
 
 Edit colours and type at the top of `theme/theme.css`. Edit motion at the top of
-`assets/motion.js`. Save, double-click `Publish.command` and refresh your preview.
+`assets/motion.js`. Save, double-click `Local Publish.command` and refresh your preview.
 The [site manual](../docs/guide/index.html#design) explains where to change each component.
 
 ## The rules the theme follows

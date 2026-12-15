@@ -6,20 +6,27 @@ Default site address: https://discepoli.github.io/pjdotcom/
 
 ## Publishing changes
 
-Edit the sources, then commit and push to `main`. GitHub Actions tests the builder,
-builds the site, and publishes only `site/`. The manual, source files, screenshots,
-and backups are not part of the hosted website (they are visible in the public
-repository).
+Edit the sources, commit them, then either push to `main` or double-click
+`Publish.command`. GitHub Actions tests the builder, builds the site, and publishes
+only `site/`. The manual, source files, screenshots, and backups are not part of
+the hosted website (they are visible in the public repository).
 
 ```sh
 git add .
 git commit -m "Update site"
+# either:
 git push
+# or double-click Publish.command
 ```
 
-Check deployment progress at https://github.com/discepoli/pjdotcom/actions.
-`Publish.command` still builds a local preview only; it does not push to GitHub.
+`Publish.command` verifies a local build, pushes any unpushed commits on `main`,
+and otherwise starts the **Deploy site to GitHub Pages** workflow. It opens the
+Actions tab so you can watch progress.
+`Local Publish.command` only rebuilds and opens a local preview at
+http://127.0.0.1:8000 — it does not upload anything.
 Generated `site/` output is deliberately excluded from version control.
+
+Check deployment progress at https://github.com/discepoli/pjdotcom/actions.
 
 ## Connect a domain you own
 

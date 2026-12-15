@@ -8,7 +8,7 @@ Live site: https://discepoli.github.io/pjdotcom/
 
 Pushing to `main` automatically tests, builds, and deploys to GitHub Pages.
 See [publishing and custom-domain instructions](docs/github-pages.md).
-`Publish.command` builds a local preview only.
+`Publish.command` kicks off that deploy; `Local Publish.command` rebuilds and opens a local preview.
 
 ---
 
@@ -18,8 +18,8 @@ See [publishing and custom-domain instructions](docs/github-pages.md).
 2. To change photos, drop files into `content/media/photos/` (JPG, JPEG, PNG or WebP). They show
    up on the press page in filename order, each with a download link, and in the
    "download all photos" zip. The first photo is the hero unless `hero:` says otherwise.
-3. Double-click `Publish.command` to rebuild the local preview. Open `site/index.html`
-   to check it. Upload the contents of `site/` when you're ready to go live.
+3. Double-click `Local Publish.command` to rebuild and open a local preview.
+   When you're ready to go live, commit your changes, then double-click `Publish.command`.
 
 | File | What it is |
 |---|---|
@@ -63,15 +63,16 @@ See the [theme reference](theme/THEMING_GUIDE.md) for individual settings.
 
 First time only: double-click **`Setup.command`** (installs the `markdown` library).
 
-- `python3 build.py` (or `Publish.command`) regenerates `site/`.
-- Preview: `python3 -m http.server 8000 --bind 127.0.0.1 --directory site` and open http://127.0.0.1:8000.
+- `python3 build.py` (or `Local Publish.command`) regenerates `site/`.
+- `Local Publish.command` also starts a local server and opens http://127.0.0.1:8000.
   All links are relative, so double-clicking `site/index.html` also works.
 - After changing the builder, run `python3 -m unittest -b`. The checks use temporary
   pages and leave your real `site/` alone.
-- Hosting: GitHub Actions publishes `site/` on every push to `main` and supplies
-  the configured Pages address for social previews, including a custom domain.
-  For another static host, upload the contents of `site/` and set the `SITE_URL`
-  environment variable when building to override the default GitHub Pages address.
+- Hosting: `Publish.command` (or any push to `main`) runs GitHub Actions, which
+  publishes `site/` and supplies the configured Pages address for social previews,
+  including a custom domain. For another static host, upload the contents of `site/`
+  and set the `SITE_URL` environment variable when building to override the default
+  GitHub Pages address.
 
 ## Layout of the repo
 

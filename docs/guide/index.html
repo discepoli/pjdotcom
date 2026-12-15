@@ -17,8 +17,9 @@
     <div class="intro">
       <p class="label">site manual / peters jacket</p>
       <h1>How to update the site</h1>
-      <p>Edit the files in <code>content/</code>, then double-click <code>Publish.command</code>.
-        It rebuilds <code>site/</code> on your Mac. You decide when to upload it.</p>
+      <p>Edit the files in <code>content/</code>, then double-click
+        <code>Local Publish.command</code> to rebuild and open a local preview.
+        Double-click <code>Publish.command</code> when you want GitHub Pages to go live.</p>
     </div>
 
     <nav aria-label="Choose a task">
@@ -201,22 +202,25 @@ Use **bold** or *italics* for emphasis.</pre>
     <section id="publish">
       <h2>Preview and publish</h2>
       <ol>
-        <li>On a new Mac, install Python 3 if needed and double-click <code>Setup.command</code> once to install Markdown.</li>
-        <li>Save your changes. Double-click <code>Publish.command</code> and check the page and photo counts.</li>
-        <li>Open <a href="../../site/index.html">site/index.html</a>. Check the menu on a narrow window, scroll the cover, check new links and open the press ZIP.</li>
-        <li>Upload the contents of <code>site/</code> to your host, with <code>index.html</code> at the top level.
-          Remove any old pages or photos you no longer want online. Open the live address and check it again.</li>
+        <li>On a new Mac, install Python 3 if needed and double-click <code>Setup.command</code> once to install Markdown.
+          For live publishing you also need the GitHub CLI signed in (<code>gh auth login</code>).</li>
+        <li>Save your changes. Double-click <code>Local Publish.command</code> to rebuild and open
+          <a href="http://127.0.0.1:8000/">http://127.0.0.1:8000/</a>. Check the menu on a narrow window,
+          scroll the cover, check new links and open the press ZIP. Leave that window open while you preview;
+          press any key in it when you are done.</li>
+        <li>Commit your edits, then double-click <code>Publish.command</code>. It verifies the build,
+          pushes any unpushed commits on <code>main</code>, and otherwise starts the GitHub Pages workflow.
+          Watch progress on the Actions tab it opens, then check the live site.</li>
       </ol>
-      <p>Once you know the public address, set <code>SITE_URL</code> in <code>build.py</code>
-        to the full address starting with <code>https://</code>. Rebuild and upload.
-        Shared links use the first press photo, even if Home uses another one.</p>
+      <p>Shared links use the first press photo, even if Home uses another one.
+        Custom-domain and DNS steps are in <code>docs/github-pages.md</code>.</p>
       <details>
         <summary>The video or photo effect looks different on my Mac</summary>
         <p>Browsers can block embeds or photo sampling when you open a file directly.
-          Open Terminal in the project folder and run:</p>
+          Prefer <code>Local Publish.command</code>, which serves the preview over
+          <a href="http://127.0.0.1:8000/">http://127.0.0.1:8000/</a>.
+          Or in Terminal:</p>
         <pre>python3 -m http.server 8000 --bind 127.0.0.1 --directory site</pre>
-        <p>Visit <a href="http://127.0.0.1:8000/">http://127.0.0.1:8000/</a>.
-          Press Control+C in Terminal to stop the preview.</p>
       </details>
       <details>
         <summary>My change didn't appear</summary>
@@ -225,7 +229,7 @@ Use **bold** or *italics* for emphasis.</pre>
           Terminal, correct the file and rebuild. A visible shortcode usually needs blank
           lines. For missing images, compare the filename and capitalisation exactly.</p>
         <p>Refresh the preview with ⌘Shift+R. If the local preview is right but the public
-          page is old, check which folder you uploaded.</p>
+          page is old, confirm the Actions run finished and that your commits were pushed.</p>
       </details>
     </section>
   </main>
