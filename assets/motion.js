@@ -1,4 +1,4 @@
-// Edit here, then run Local Publish.command. These settings apply to every page.
+// Edit here, then run Local Publish.app. These settings apply to every page.
 // A rate of 0 holds the background still and leaves photos intact.
 const motion = {
   rate: 1,  // 0.5 = half speed, 1 = original, 2 = double (including scroll progress)

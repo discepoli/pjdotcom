@@ -8,7 +8,8 @@ Live site: https://discepoli.github.io/pjdotcom/
 
 Pushing to `main` automatically tests, builds, and deploys to GitHub Pages.
 See [publishing and custom-domain instructions](docs/github-pages.md).
-`Publish.command` kicks off that deploy; `Local Publish.command` rebuilds and opens a local preview.
+Double-click `Publish.app` to deploy; `Local Publish.app` rebuilds and opens a local preview.
+(Prefer the `.app` icons — they skip Otty’s “Allow to execute” prompt.)
 
 ---
 
@@ -18,8 +19,8 @@ See [publishing and custom-domain instructions](docs/github-pages.md).
 2. To change photos, drop files into `content/media/photos/` (JPG, JPEG, PNG or WebP). They show
    up on the press page in filename order, each with a download link, and in the
    "download all photos" zip. The first photo is the hero unless `hero:` says otherwise.
-3. Double-click `Local Publish.command` to rebuild and open a local preview.
-   When you're ready to go live, double-click `Publish.command` — it commits on
+3. Double-click `Local Publish.app` to rebuild and open a local preview.
+   When you're ready to go live, double-click `Publish.app` — it commits on
    `main` if needed, pushes, and starts the GitHub Pages deploy.
 
 | File | What it is |
@@ -62,14 +63,14 @@ See the [theme reference](theme/THEMING_GUIDE.md) for individual settings.
 
 ## Build and preview
 
-First time only: double-click **`Setup.command`** (installs the `markdown` library).
+First time only: double-click **`Setup.app`** (installs the `markdown` library).
 
-- `python3 build.py` (or `Local Publish.command`) regenerates `site/`.
-- `Local Publish.command` also starts a local server and opens http://127.0.0.1:8000.
+- `python3 build.py` (or `Local Publish.app`) regenerates `site/`.
+- `Local Publish.app` also starts a local server and opens http://127.0.0.1:8000.
   Pages use pretty paths (`/`, `/bio/`, …); double-clicking `site/index.html` still works.
 - After changing the builder, run `python3 -m unittest -b`. The checks use temporary
   pages and leave your real `site/` alone.
-- Hosting: `Publish.command` (or any push to `main`) runs GitHub Actions, which
+- Hosting: `Publish.app` (or any push to `main`) runs GitHub Actions, which
   publishes `site/` and supplies the configured Pages address for social previews,
   including a custom domain. For another static host, upload the contents of `site/`
   and set the `SITE_URL` environment variable when building to override the default

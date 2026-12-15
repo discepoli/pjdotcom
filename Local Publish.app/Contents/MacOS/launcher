@@ -1,0 +1,9 @@
+#!/bin/bash
+# Runs Local Publish.command in Terminal.app (avoids Otty's "Allow to execute" prompt).
+ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
+SCRIPT="$ROOT/Local Publish.command"
+if [ ! -f "$SCRIPT" ]; then
+  osascript -e 'display alert "Missing Local Publish.command" message "Expected it next to Local Publish.app." as critical'
+  exit 1
+fi
+osascript -e 'on run argv' -e 'tell application "Terminal"' -e 'activate' -e 'do script "exec bash " & quoted form of (item 1 of argv)' -e 'end tell' -e 'end run' -- "$SCRIPT"
