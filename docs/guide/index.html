@@ -107,7 +107,7 @@ Use **bold** or *italics* for emphasis.</pre>
       <h2>Add a page or edit the menu</h2>
       <p>Duplicate <code>content/pages/_template.md</code>. Rename the copy
         <code>tech-rider.md</code> and replace the sample text. The builder creates
-        <code>tech-rider.html</code> and adds a link to every menu.</p>
+        <code>tech-rider/</code> and adds a link to every menu.</p>
       <p>Open each line below to see what it controls. Keep both lines of dashes.</p>
       <div class="example">
         <code>---</code>
@@ -118,7 +118,7 @@ Use **bold** or *italics* for emphasis.</pre>
       </div>
       <p>Write the page below that block. To hide it, add an underscore to the
         beginning of its filename and rebuild. Keep <code>home.md</code> as the
-        homepage. The builder reserves <code>index.html</code> and <code>404.html</code>.</p>
+        homepage. The builder reserves the site root and <code>404.html</code>.</p>
       <details>
         <summary>What happens when I rebuild?</summary>
         <ol>
@@ -155,8 +155,8 @@ Use **bold** or *italics* for emphasis.</pre>
       <details>
         <summary>Try a layout without replacing a page</summary>
         <p>Copy <code>templates/home.html</code> to <code>templates/home-test.html</code>.
-          Change the copy, rebuild and open <code>site/index-test.html</code>.
-          For Bio, copy <code>page.html</code> to <code>bio-test.html</code> and open <code>site/bio-test.html</code>.</p>
+          Change the copy, rebuild and open <code>site/index-test/</code>.
+          For Bio, copy <code>page.html</code> to <code>bio-test.html</code> and open <code>site/bio-test/</code>.</p>
         <p>Trials stay out of the menu but anyone with the URL can see them if you upload them.
           Remove the trial template and rebuild before uploading. The <code>backups/</code>
           folder holds older layouts. Keep those outside <code>templates/</code> unless you want a trial.</p>
@@ -208,9 +208,10 @@ Use **bold** or *italics* for emphasis.</pre>
           <a href="http://127.0.0.1:8000/">http://127.0.0.1:8000/</a>. Check the menu on a narrow window,
           scroll the cover, check new links and open the press ZIP. Leave that window open while you preview;
           press any key in it when you are done.</li>
-        <li>Commit your edits, then double-click <code>Publish.command</code>. It verifies the build,
-          pushes any unpushed commits on <code>main</code>, and otherwise starts the GitHub Pages workflow.
-          Watch progress on the Actions tab it opens, then check the live site.</li>
+        <li>Double-click <code>Publish.command</code>. It verifies the build, commits any local
+          changes on <code>main</code> (press Return to accept the default message), pushes, and
+          otherwise starts the GitHub Pages workflow. Watch progress on the Actions tab it opens,
+          then check the live site.</li>
       </ol>
       <p>Shared links use the first press photo, even if Home uses another one.
         Custom-domain and DNS steps are in <code>docs/github-pages.md</code>.</p>

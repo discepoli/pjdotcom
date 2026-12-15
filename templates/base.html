@@ -10,13 +10,13 @@
 <meta property="og:description" content="{{DESCRIPTION}}">
 <meta property="og:type" content="website">
 {{SOCIAL_META}}
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="theme.css?v={{ASSET_VERSION}}">
+<link rel="icon" href="{{ROOT}}assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ROOT}}theme.css?v={{ASSET_VERSION}}">
 </head>
 <body class="{{BODY_CLASS}}">
 <a class="skip" href="#main">skip to content</a>
 <header class="topbar">
-  <a class="wordmark" href="index.html" aria-label="{{SITE_NAME}}, home"><span class="strike">{{SITE_NAME}}</span></a>
+  <a class="wordmark" href="{{HOME_HREF}}" aria-label="{{SITE_NAME}}, home"><span class="strike">{{SITE_NAME}}</span></a>
   <nav class="nav" aria-label="site">{{NAV}}</nav>
 </header>
 <main id="main">
@@ -25,8 +25,8 @@
 <footer class="footbar">
   <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>
 </footer>
-<script src="assets/field.js?v={{ASSET_VERSION}}"></script>
-<script src="assets/dissolve.js?v={{ASSET_VERSION}}"></script>
-<script src="assets/motion.js?v={{ASSET_VERSION}}"></script>
+<script src="{{ROOT}}assets/field.js?v={{ASSET_VERSION}}"></script>
+<script src="{{ROOT}}assets/dissolve.js?v={{ASSET_VERSION}}"></script>
+<script src="{{ROOT}}assets/motion.js?v={{ASSET_VERSION}}"></script>
 </body>
 </html>

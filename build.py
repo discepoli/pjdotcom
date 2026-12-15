@@ -59,13 +59,57 @@ class Page:
     hero: str = ""
 
     @property
-    def filename(self):
-        return "index.html" if self.slug == "home" else f"{self.slug}.html"
+    def nested(self):
+        """Ordinary pages live in a folder so /bio works; home and 404 stay at the root."""
+        return self.slug not in ("home", "404")
+
+    @property
+    def depth(self):
+        return 1 if self.nested else 0
+
+    @property
+    def root(self):
+        """Relative prefix from this page back to the site root ('' or '../')."""
+        return "../" * self.depth
+
+    @property
+    def out_path(self):
+        if self.slug == "home":
+            return Path("index.html")
+        if self.slug == "404":
+            return Path("404.html")
+        return Path(self.slug) / "index.html"
+
+    def href_from(self, other):
+        """Pretty relative link from another page to this one (/, /bio/, …)."""
+        if self.slug == "home":
+            return "../" * other.depth or "./"
+        if self.slug == "404":
+            return f"{other.root}404.html"
+        if other.slug == self.slug:
+            return "./"
+        if other.depth == 0:
+            return f"{self.slug}/"
+        return f"../{self.slug}/"
 
 
 def render(template, **tokens):
     """Fill {{NAME}} once. Text inside a page never becomes a second template."""
     return re.sub(r"{{([A-Z_]+)}}", lambda match: str(tokens[match[1]]), template)
+
+
+def with_root(html, root):
+    """Prefix relative src/href values so nested pages still find /media and /assets."""
+    if not root:
+        return html
+
+    def replacer(match):
+        attr, url = match.group(1), match.group(2)
+        if re.match(r"^(?:[a-z][a-z0-9+.-]*:|//|#)", url, re.I):
+            return match.group(0)
+        return f'{attr}="{root}{url}"'
+
+    return re.sub(r'\b(href|src)="([^"]*)"', replacer, html)
 
 
 def parse_front_matter(text):
@@ -101,11 +145,13 @@ def load_pages(photos):
     return sorted(pages, key=lambda page: (page.order, page.slug))
 
 
-def nav_html(pages, current):
+def nav_html(pages, current, from_page=None):
+    # from_page is the folder the HTML lives in (trial templates can differ from current).
+    origin = from_page or current
     links = []
     for page in pages:
         active = ' aria-current="page"' if page is current else ""
-        links.append(f'<a href="{escape(page.filename)}"{active}>{escape(page.nav)}</a>')
+        links.append(f'<a href="{escape(page.href_from(origin))}"{active}>{escape(page.nav)}</a>')
     return "".join(links)
 
 
@@ -132,9 +178,10 @@ def write_pages(output, pages, photos):
     shared = {key: escape(value) for key, value in CONFIG.items()}
     shared.update(ASSET_VERSION=asset_version(), YEAR=date.today().year, SOCIAL_META=social_meta(photos))
     first_photo = f"media/photos/{photos[0].name}" if photos else ""
+    home_page = next((page for page in pages if page.slug == "home"), None)
 
     # The 404 uses the ordinary layout but isn't in the list of menu links.
-    lost = Page("404", "404", '<p>nothing here. <a href="index.html">back to the start</a>.</p>')
+    lost = Page("404", "404", '<p>nothing here. <a href="./">back to the start</a>.</p>')
     for page in [*pages, lost]:
         home = page.slug == "home"
         title = f'{page.title} · {CONFIG["SITE_NAME"]}'
@@ -144,19 +191,34 @@ def write_pages(output, pages, photos):
             body_class = "home"
 
         # Trial templates share the real page's content and menu selection.
-        # For example, home-test.html produces index-test.html next to index.html.
-        layouts = {page.filename: "home" if home else "page"}
+        # For example, home-test.html produces index-test/index.html next to index.html.
+        layouts = {page.out_path: "home" if home else "page"}
         for name in templates:
             if name.startswith(page.slug + "-"):
                 trial = name.replace("home-", "index-", 1) if home else name
-                layouts[f"{trial}.html"] = name
+                layouts[Path(trial) / "index.html"] = name
 
-        for filename, layout in layouts.items():
-            main = render(templates[layout], TITLE=escape(page.title), BODY=page.body,
-                          HERO_PHOTO=escape(media_path(page.hero or first_photo)), **shared)
+        for out_path, layout in layouts.items():
+            # Trial pages sit one folder deep, even when cloning the home page.
+            root = "" if out_path.parent == Path(".") else "../"
+            viewer = page
+            if out_path != page.out_path:
+                viewer = Page(out_path.parent.name, page.title, page.body, page.nav, page.order, page.hero)
+
+            page_shared = {
+                **shared,
+                "ROOT": root,
+                "HOME_HREF": escape(home_page.href_from(viewer) if home_page else root or "./"),
+            }
+            body = with_root(page.body, root)
+            hero = escape(root + media_path(page.hero or first_photo)) if (page.hero or first_photo) else ""
+            main = render(templates[layout], TITLE=escape(page.title), BODY=body,
+                          HERO_PHOTO=hero, **page_shared)
             html = render(templates["base"], PAGE_TITLE=escape(title), BODY_CLASS=escape(body_class),
-                          NAV=nav_html(pages, page), MAIN=main, **shared)
-            (output / filename).write_text(html, encoding="utf-8")
+                          NAV=nav_html(pages, page, viewer), MAIN=main, **page_shared)
+            destination = output / out_path
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_text(html, encoding="utf-8")
 
 
 def copy_assets(output, photos):

@@ -19,7 +19,8 @@ See [publishing and custom-domain instructions](docs/github-pages.md).
    up on the press page in filename order, each with a download link, and in the
    "download all photos" zip. The first photo is the hero unless `hero:` says otherwise.
 3. Double-click `Local Publish.command` to rebuild and open a local preview.
-   When you're ready to go live, commit your changes, then double-click `Publish.command`.
+   When you're ready to go live, double-click `Publish.command` — it commits on
+   `main` if needed, pushes, and starts the GitHub Pages deploy.
 
 | File | What it is |
 |---|---|
@@ -65,7 +66,7 @@ First time only: double-click **`Setup.command`** (installs the `markdown` libra
 
 - `python3 build.py` (or `Local Publish.command`) regenerates `site/`.
 - `Local Publish.command` also starts a local server and opens http://127.0.0.1:8000.
-  All links are relative, so double-clicking `site/index.html` also works.
+  Pages use pretty paths (`/`, `/bio/`, …); double-clicking `site/index.html` still works.
 - After changing the builder, run `python3 -m unittest -b`. The checks use temporary
   pages and leave your real `site/` alone.
 - Hosting: `Publish.command` (or any push to `main`) runs GitHub Actions, which

@@ -36,14 +36,20 @@ class BuildTests(unittest.TestCase):
         (build.TEMPLATES / "bio-test.html").write_text("Trial: {{TITLE}} {{BODY}}")
         (build.TEMPLATES / "home-test.html").write_text("Trial: {{BODY}}")
         build.main()
-        self.assertEqual({p.name for p in self.site.glob("*.html")},
-                         {"index.html", "bio.html", "index-test.html", "bio-test.html", "404.html"})
-        trial = (self.site / "bio-test.html").read_text()
+        self.assertEqual({p.name for p in self.site.glob("*.html")}, {"index.html", "404.html"})
+        self.assertTrue((self.site / "bio" / "index.html").is_file())
+        self.assertTrue((self.site / "bio-test" / "index.html").is_file())
+        self.assertTrue((self.site / "index-test" / "index.html").is_file())
+        trial = (self.site / "bio-test" / "index.html").read_text()
         self.assertIn("Trial: Bio &amp; dates <p>Hello</p>", trial)
         self.assertLess(trial.index('>home</a>'), trial.index('>bio</a>'))
-        self.assertIn('href="bio.html" aria-current="page"', trial)
-        self.assertNotIn('href="bio-test.html"', trial)
+        self.assertIn('href="../bio/" aria-current="page"', trial)
+        self.assertNotIn('href="bio-test', trial)
         self.assertNotIn("aria-current", (self.site / "404.html").read_text())
+        bio = (self.site / "bio" / "index.html").read_text()
+        self.assertIn('href="../"', bio)
+        self.assertIn('href="./" aria-current="page"', bio)
+        self.assertIn('src="../assets/field.js', bio)
 
     def test_press_archive_and_hero_use_the_same_sorted_photos(self):
         (self.pages / "press.md").write_text("[photos]")
@@ -51,8 +57,9 @@ class BuildTests(unittest.TestCase):
             (self.photos / name).write_bytes(b"example")
         build.main()
         self.assertIn('src="media/photos/a.webp"', (self.site / "index.html").read_text())
-        press = (self.site / "press.html").read_text()
+        press = (self.site / "press" / "index.html").read_text()
         self.assertLess(press.index("a.webp"), press.index("b.webp"))
+        self.assertIn('src="../media/photos/a.webp"', press)
         with ZipFile(self.site / "media" / build.CONFIG["PHOTO_ZIP"]) as archive:
             self.assertEqual(archive.namelist(), ["a.webp", "b.webp"])
 
