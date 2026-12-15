@@ -20,10 +20,9 @@ git push
 ```
 
 `Publish.app` runs `Publish.command`: verifies a local build, commits any local
-changes on `main` (prompting for a message, defaulting to `Update site`), pushes,
-and otherwise starts the **Deploy site to GitHub Pages** workflow. It opens the
-Actions tab so you can watch progress. Prefer the `.app` over the `.command` file
-so Otty does not ask “Allow to execute?”.
+changes on `main` as `Update site`, pushes, and otherwise starts the **Deploy site
+to GitHub Pages** workflow. It opens the Actions tab so you can watch progress.
+Prefer the `.app` over the `.command` file so Otty does not ask “Allow to execute?”.
 `Local Publish.app` only rebuilds and opens a local preview at
 http://127.0.0.1:8000 — it does not upload anything.
 Generated `site/` output is deliberately excluded from version control.

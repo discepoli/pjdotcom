@@ -38,16 +38,11 @@ fi
 
 if [ -n "$(git status --porcelain)" ]; then
   echo ""
-  echo "Committing local changes on main:"
+  echo "Committing local changes on main as \"Update site\":"
   git status -sb
   echo ""
-  echo "Commit message (press Return for \"Update site\"):"
-  read -r message || true
-  if [ -z "$message" ]; then
-    message="Update site"
-  fi
   git add -A
-  if ! git commit -m "$message"; then
+  if ! git commit -m "Update site"; then
     fail "Commit failed. Fix the error above, then try Publish.command again."
   fi
   echo ""

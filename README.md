@@ -20,8 +20,8 @@ Double-click `Publish.app` to deploy; `Local Publish.app` rebuilds and opens a l
    up on the press page in filename order, each with a download link, and in the
    "download all photos" zip. The first photo is the hero unless `hero:` says otherwise.
 3. Double-click `Local Publish.app` to rebuild and open a local preview.
-   When you're ready to go live, double-click `Publish.app` — it commits on
-   `main` if needed, pushes, and starts the GitHub Pages deploy.
+   When you're ready to go live, double-click `Publish.app` — it auto-commits
+   as `Update site` if needed, pushes, and starts the GitHub Pages deploy.
 
 | File | What it is |
 |---|---|
